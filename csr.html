@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        /* Thiết lập cơ bản */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f9;
+            color: #333;
+        }
+
+        header {
+            background-color: #3f51b5;
+            padding: 10px 0;
+        }
+
+        main {
+            padding: 20px;
+            min-height: 80vh;
+        }
+
+        /* 1. Thuộc tính Position và .skip-link:focus */
+        .skip-link {
+            position: absolute;
+            left: -9999px;
+            top: auto;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            z-index: 999;
+            background-color: #fff;
+            padding: 10px;
+            border: 1px solid #3f51b5;
+        }
+
+        .skip-link:focus {
+            left: 10px;
+            top: 10px;
+            width: auto;
+            height: auto;
+            padding: 8px 15px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* 2. Tạo kiểu điều hướng hấp dẫn (3 thuộc tính CSS) */
+        .main-nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex; /* Thuộc tính 1 */
+            justify-content: center; /* Thuộc tính 2 */
+            gap: 20px; /* Thuộc tính 3 */
+        }
+
+        .main-nav a {
+            color: #fff;
+            text-decoration: none;
+            padding: 8px 15px;
+            display: block;
+            transition: background-color 0.3s ease;
+        }
+
+        /* Lớp giả hover thú vị cho điều hướng */
+        .main-nav a:hover {
+            background-color: #ff9800;
+            transform: scale(1.05);
+        }
+
+        /* 3. Tạo kiểu cho tất cả hình ảnh (Mô hình hộp) */
+        .styled-image {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 20px auto;
+            
+            /* Mô hình Hộp: Đường viền, đệm, bán kính viền */
+            border: 5px solid #00bcd4; /* Đường viền */
+            padding: 10px; /* Đệm */
+            border-radius: 15px; /* Bán kính viền */
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        /* 4. Áp dụng thuộc tính Grid */
+        .grid-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr; 
+            gap: 30px;
+            padding: 20px 0;
+        }
+
+        .grid-container .grid-item:last-child {
+            grid-column: 1 / span 2;
+            text-align: center;
+            background-color: #e8eaf6;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        /* 5. Áp dụng thuộc tính Flex (Kiểu cho trang flex-page) */
+        .flex-container {
+            display: flex;
+            flex-wrap: wrap; 
+            justify-content: center;
+            gap: 20px;
+            padding: 20px 0;
+        }
+
+        /* 6. Lớp giả hover thú vị cho liên kết */
+        .hover-link {
+            display: inline-block;
+            background-color: #ff5722;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: background-color 0.4s ease, transform 0.4s ease;
+        }
+
+        .hover-link:hover {
+            background-color: #e91e63;
+            transform: rotate(3deg) scale(1.1);
+        }
+
+        /* 7. Thực hiện bộ chọn nth-child (Kiểu cho trang flex-page) */
+        .flex-container img:nth-child(2n) {
+            border-radius: 50%; 
+            border-color: #e91e63;
+        }
+        
+        .flex-container img:nth-child(2n+1) {
+            border-radius: 0 50px 0 50px; 
+            border-color: #4caf50;
+        }
+
+        /* Kiểu footer */
+        footer {
+            text-align: center;
+            padding: 10px;
+            background-color: #333;
+            color: #fff;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Chuyển đến Nội dung chính</a>
+    <header>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="#">Trang Chủ (Grid)</a></li>
+                <li><a href="#">Trang Flex (5 Hình)</a></li>
+                <li><a href="#">Bộ Sưu Tập (1 Hình)</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main-content">
+        <h1>Chào mừng đến với Trang Grid của tôi!</h1>
+
+        <section class="grid-container">
+            <div class="grid-item">
+                <h2>Về chúng tôi</h2>
+                <p>Trang này sử dụng bố cục lưới (CSS Grid) để tổ chức nội dung một cách hiệu quả.</p>
+                <img src="https://via.placeholder.com/400x300?text=Hinh+Anh+1" alt="Hình ảnh minh họa thiết kế web" class="styled-image">
+            </div>
+
+            <div class="grid-item">
+                <h2>Dịch vụ</h2>
+                <p>Thiết kế Responsive, Phát triển Frontend, Tối ưu hóa hiệu suất.</p>
+                <p>CSS Grid là một công cụ mạnh mẽ để tạo ra các bố cục hai chiều.</p>
+            </div>
+
+            <div class="grid-item">
+                <h2>Liên hệ</h2>
+                <p>Hãy liên hệ với chúng tôi để bắt đầu dự án của bạn ngay hôm nay!</p>
+                <a href="#" class="hover-link">Bấm vào đây!</a>
+            </div>
+        </section>
+        
+        <hr>
+        <h2>Phần Flexbox (Thể hiện 5 hình và Nth-Child)</h2>
+        <section class="flex-container">
+            <img src="https://via.placeholder.com/300x200?text=Flex+Hinh+2" alt="Hình ảnh một phong cảnh" class="styled-image">
+            <img src="https://via.placeholder.com/300x200?text=Flex+Hinh+3" alt="Hình ảnh kiến trúc" class="styled-image">
+            <img src="https://via.placeholder.com/300x200?text=Flex+Hinh+4" alt="Hình ảnh đồ họa" class="styled-image">
+            <img src="https://via.placeholder.com/300x200?text=Flex+Hinh+5" alt="Hình ảnh trừu tượng" class="styled-image">
+            <img src="https://via.placeholder.com/300x200?text=Flex+Hinh+6" alt="Hình ảnh thiên nhiên" class="styled-image">
+            </section>
+        
+        <hr>
+        <h2>Phần Hình ảnh Đơn</h2>
+        <section class="single-image-container">
+            <img src="https://via.placeholder.com/600x400?text=Hinh+Anh+7" alt="Hình ảnh lớn cho bộ sưu tập" class="styled-image large-image">
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Dự án Cá nhân</p>
+    </footer>
+</body>
+</html>
